@@ -39,7 +39,12 @@ const ProductsPanel = () => {
         toast({ title: 'Error', description: 'Failed to fetch products', variant: 'destructive' });
         setProducts([]);
       } else {
-        setProducts(data || []);
+        // Parse the images field for each product
+        const parsedProducts = data?.map(product => ({
+          ...product,
+          images: typeof product.images === 'string' ? JSON.parse(product.images) : product.images
+        })) || [];
+        setProducts(parsedProducts);
       }
       setLoading(false);
     };
@@ -52,7 +57,12 @@ const ProductsPanel = () => {
   };
   
   const handleEditProduct = (product: any) => {
-    setCurrentProduct(product);
+    // Parse images if they're stored as a string
+    const productToEdit = {
+      ...product,
+      images: typeof product.images === 'string' ? JSON.parse(product.images) : product.images
+    };
+    setCurrentProduct(productToEdit);
     setIsFormOpen(true);
   };
   
@@ -69,27 +79,38 @@ const ProductsPanel = () => {
   };
   
   const handleSaveProduct = async (product: any) => {
-    if (currentProduct) {
-      // Edit existing product
-      const { error, data } = await supabase.from('products').update(product).eq('id', product.id).select();
-      if (error) {
-        toast({ title: 'Error', description: 'Failed to update product', variant: 'destructive' });
-      } else {
+    try {
+      if (currentProduct) {
+        // Edit existing product
+        const { error, data } = await supabase.from('products').update(product).eq('id', product.id).select();
+        if (error) {
+          toast({ title: 'Error', description: 'Failed to update product', variant: 'destructive' });
+          return;
+        }
         setProducts(products.map(p => p.id === product.id ? { ...data[0] } : p));
         toast({ title: 'Product updated', description: 'The product has been successfully updated.' });
-      }
-    } else {
-      // Add new product (omit id)
-      const { id, ...productWithoutId } = product;
-      const { error, data } = await supabase.from('products').insert([productWithoutId]).select();
-      if (error) {
-        toast({ title: 'Error', description: 'Failed to add product', variant: 'destructive' });
       } else {
+        // Add new product (omit id)
+        const { id, ...productWithoutId } = product;
+        const { error, data } = await supabase.from('products').insert([productWithoutId]).select();
+        if (error) {
+          toast({ title: 'Error', description: 'Failed to add product', variant: 'destructive' });
+          return;
+        }
         setProducts([data[0], ...products]);
         toast({ title: 'Product added', description: 'The product has been successfully added.' });
       }
+      setIsFormOpen(false);
+      setCurrentProduct(null);
+    } catch (error) {
+      console.error('Error saving product:', error);
+      toast({ title: 'Error', description: 'An unexpected error occurred', variant: 'destructive' });
     }
+  };
+
+  const handleCancel = () => {
     setIsFormOpen(false);
+    setCurrentProduct(null);
   };
 
   const handleViewImages = (product: any) => {
@@ -113,7 +134,7 @@ const ProductsPanel = () => {
         <ProductForm 
           product={currentProduct} 
           onSave={handleSaveProduct} 
-          onCancel={() => setIsFormOpen(false)} 
+          onCancel={handleCancel} 
         />
       ) : (
         <>
@@ -139,9 +160,18 @@ const ProductsPanel = () => {
                   <TableCell>
                     {product.images && product.images.length > 0 ? (
                       <img
-                      src={`data:image/png;base64,${product.images[0]}`}
+                        src={product.images[0]}
                         alt={product.name}
                         className="w-12 h-12 object-cover rounded border"
+                        onError={(e) => {
+                          console.error('Image failed to load:', {
+                            url: e.currentTarget.src,
+                            productName: product.name,
+                            productId: product.id,
+                            originalImages: product.images
+                          });
+                          e.currentTarget.src = 'https://placehold.co/150x150';
+                        }}
                       />
                     ) : (
                       <div className="w-12 h-12 flex items-center justify-center bg-muted text-xs text-muted-foreground rounded border">

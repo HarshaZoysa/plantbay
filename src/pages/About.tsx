@@ -1,5 +1,6 @@
 
 import Layout from "@/components/layout/Layout";
+import aboutImage from "../assets/images/aboutus.jpg";
 
 const About = () => {
   return (
@@ -10,7 +11,7 @@ const About = () => {
           
           <div className="mb-12">
             <img 
-              src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b" 
+              src={aboutImage} 
               alt="Our team working with plants" 
               className="w-full h-80 object-cover rounded-lg shadow-md"
             />
@@ -66,35 +67,7 @@ const About = () => {
             </ul>
           </div>
           
-          <div className="mt-12 bg-gray-50 p-8 rounded-lg border border-gray-100">
-            <h2 className="text-2xl font-bold mb-4 text-center">Visit Our Store</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <h3 className="font-semibold mb-2">Store Hours</h3>
-                <ul className="space-y-1">
-                  <li className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span>9:00 AM - 7:00 PM</span>
-                  </li>
-                  <li className="flex justify-between">
-                    <span>Saturday</span>
-                    <span>10:00 AM - 6:00 PM</span>
-                  </li>
-                  <li className="flex justify-between">
-                    <span>Sunday</span>
-                    <span>11:00 AM - 4:00 PM</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold mb-2">Contact Information</h3>
-                <p>123 Botanical Avenue</p>
-                <p>Green City, GC 12345</p>
-                <p>Phone: (555) 123-4567</p>
-                <p>Email: info@planthaven.com</p>
-              </div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </Layout>

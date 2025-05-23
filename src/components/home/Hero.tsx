@@ -1,6 +1,6 @@
-
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import heroImage from '@/assets/images/heroimage.jpg';
 
 const Hero = () => {
   return (
@@ -25,7 +25,7 @@ const Hero = () => {
           </div>
           <div className="lg:w-1/2 mx-4">
             <img 
-              src="./assets/images/heroimage.jpg" 
+              src={heroImage} 
               alt="Plants in a home setting" 
               className="rounded-lg shadow-lg w-full object-cover h-[320px] lg:h-[400px]"
             />

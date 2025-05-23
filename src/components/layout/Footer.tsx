@@ -1,13 +1,13 @@
 
 import { Link } from "react-router-dom";
-
+import logoImage from "../../assets/images/Logo.png";
 const Footer = () => {
   return (
     <footer className="bg-gray-50 pt-12 pb-8 border-t border-gray-200">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">PlantHaven</h3>
+            <h3 className="text-lg font-semibold mb-4">PlantBay</h3>
             <p className="text-gray-600 mb-4">
               Your one-stop shop for healthy, beautiful plants and expert AI-powered plant care advice.
             </p>
@@ -40,15 +40,7 @@ const Footer = () => {
               <li>
                 <Link to="/faq" className="text-gray-600 hover:text-primary">FAQ</Link>
               </li>
-              <li>
-                <Link to="/shipping" className="text-gray-600 hover:text-primary">Shipping & Returns</Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="text-gray-600 hover:text-primary">Privacy Policy</Link>
-              </li>
-              <li>
-                <Link to="/terms" className="text-gray-600 hover:text-primary">Terms & Conditions</Link>
-              </li>
+              
             </ul>
           </div>
 

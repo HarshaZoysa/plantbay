@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Menu, X, ShoppingCart, User, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import logo from "../../assets/images/Logo.png";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,9 +16,6 @@ const Navbar = () => {
     navigate("/");
   };
 
-
-  
-
   // Check if user is admin based on role
   const isAdmin = isAuthenticated && user?.role === "admin";
 
@@ -26,7 +24,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <span className="text-xl font-bold text-primary">PlantHaven</span>
+            <img src={logo} alt="PlantHaven Logo" className="h-12 w-auto py-1" />
           </Link>
 
           {/* Desktop Navigation */}

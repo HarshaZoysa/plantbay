@@ -113,25 +113,69 @@ const ProductForm = ({ product, onSave, onCancel }: ProductFormProps) => {
       let uploadedImageUrls: string[] = [];
       if (selectedFiles.length > 0) {
         for (const file of selectedFiles) {
-          const fileExt = file.name.split('.').pop();
-          const fileName = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
-          const { data, error } = await supabase.storage.from('product-images').upload(fileName, file);
-          if (error) {
-            toast({ title: 'Error', description: `Failed to upload image: ${file.name}`, variant: 'destructive' });
-            continue;
-          }
-          // Get public URL
-          const { data: publicUrlData } = supabase.storage.from('product-images').getPublicUrl(fileName);
-          if (publicUrlData && publicUrlData.publicUrl) {
-            uploadedImageUrls.push(publicUrlData.publicUrl);
+          try {
+            const fileExt = file.name.split('.').pop();
+            const fileName = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
+            
+            // Log the upload attempt
+            console.log('Attempting to upload file:', fileName);
+            
+            // Upload file to Supabase Storage
+            const { data, error } = await supabase.storage
+              .from('product-images')
+              .upload(fileName, file, {
+                cacheControl: '3600',
+                upsert: false
+              });
+
+            if (error) {
+              console.error('Upload error:', error);
+              toast({ 
+                title: 'Upload Error', 
+                description: `Failed to upload ${file.name}: ${error.message}`, 
+                variant: 'destructive' 
+              });
+              continue;
+            }
+
+            // Get public URL using the correct method
+            const { data: { publicUrl } } = supabase.storage
+              .from('product-images')
+              .getPublicUrl(fileName);
+
+            if (publicUrl) {
+              console.log('Successfully uploaded:', publicUrl);
+              // Ensure the URL is properly formatted
+              const formattedUrl = publicUrl.replace(/\s/g, '%20');
+              uploadedImageUrls.push(formattedUrl);
+            } else {
+              console.error('Failed to get public URL for:', fileName);
+              toast({ 
+                title: 'Error', 
+                description: `Failed to get public URL for ${file.name}`, 
+                variant: 'destructive' 
+              });
+            }
+          } catch (err) {
+            console.error('Unexpected error during upload:', err);
+            toast({ 
+              title: 'Error', 
+              description: `An unexpected error occurred while uploading ${file.name}`, 
+              variant: 'destructive' 
+            });
           }
         }
       }
+      
       // Combine existing image URLs (not blob:) with new uploaded URLs
       const allImages = [
         ...formData.images.filter(img => !img.startsWith('blob:')),
         ...uploadedImageUrls
       ];
+      
+      // Log the final image URLs before saving
+      console.log('Final image URLs to be saved:', allImages);
+      
       // Save the product with the image URLs
       onSave({
         ...formData,
