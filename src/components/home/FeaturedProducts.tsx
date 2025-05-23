@@ -16,7 +16,7 @@ const featuredProducts = [
     category: 'Indoor Plants',
     price: 39.99,
     stock: 15,
-    image: 'https://images.unsplash.com/photo-1649972904349-6e44c42644a7',
+    image: 'https://images.unsplash.com/photo-1626929252164-27c26d107b00',
     slug: 'monstera-deliciosa',
   },
   {
@@ -25,7 +25,7 @@ const featuredProducts = [
     category: 'Indoor Plants',
     price: 29.99,
     stock: 8,
-    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b',
+    image: 'https://images.unsplash.com/photo-1620311497344-bce841c9c060',
     slug: 'peace-lily',
   },
   {
@@ -34,7 +34,7 @@ const featuredProducts = [
     category: 'Succulents',
     price: 24.99,
     stock: 10,
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158',
+    image: 'https://images.unsplash.com/photo-1687552212914-03a30c82053c',
     slug: 'snake-plant',
   },
   {
