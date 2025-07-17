@@ -72,7 +72,7 @@ const AiFeatureSection = () => {
             <div className="bg-gray-100 rounded-lg p-4 shadow-md">
               <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200">
                 <div className="flex justify-between items-center mb-4">
-                  <h4 className="font-medium">PlantHaven AI Assistant</h4>
+                  <h4 className="font-medium">PlantBay AI Assistant</h4>
                   <span className="bg-green-500 h-2 w-2 rounded-full"></span>
                 </div>
                 

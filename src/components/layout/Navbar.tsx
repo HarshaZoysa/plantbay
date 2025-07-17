@@ -24,7 +24,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center">
-            <img src={logo} alt="PlantHaven Logo" className="h-12 w-auto py-1" />
+            <img src={logo} alt="PlantBay Logo" className="h-12 w-auto py-1" />
           </Link>
 
           {/* Desktop Navigation */}

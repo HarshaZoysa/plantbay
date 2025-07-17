@@ -158,8 +158,8 @@ const ContactPage = () => {
                   <div>
                     <h3 className="font-semibold text-lg mb-1">Email</h3>
                     <p className="text-gray-600">
-                      General Inquiries: info@planthaven.com<br />
-                      Customer Support: support@planthaven.com
+                      General Inquiries: info@plantbay.com<br />
+                      Customer Support: support@plantbay.com
                     </p>
                   </div>
                 </div>

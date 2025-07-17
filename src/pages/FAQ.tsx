@@ -12,12 +12,12 @@ import { ChevronDown } from "lucide-react";
 const FAQ = () => {
   const faqs = [
     {
-      question: "What types of plants does PlantHaven offer?",
-      answer: "PlantHaven offers a wide variety of indoor and outdoor plants, including ornamental plants, flowering plants, succulents, herbs, vegetables, fruit trees, and rare exotic species. Our inventory is carefully curated to ensure healthy, high-quality plants for all your gardening needs."
+      question: "What types of plants does PlantBay offer?",
+      answer: "PlantBay offers a wide variety of indoor and outdoor plants, including ornamental plants, flowering plants, succulents, herbs, vegetables, fruit trees, and rare exotic species. Our inventory is carefully curated to ensure healthy, high-quality plants for all your gardening needs."
     },
     {
       question: "How do I care for my newly purchased plants?",
-      answer: "Each plant purchased from PlantHaven comes with specific care instructions. Generally, you should place your plant in appropriate lighting conditions, water according to its specific needs, and maintain proper humidity levels. For personalized advice, use our AI plant care assistant in the Chat section of our website."
+      answer: "Each plant purchased from PlantBay comes with specific care instructions. Generally, you should place your plant in appropriate lighting conditions, water according to its specific needs, and maintain proper humidity levels. For personalized advice, use our AI plant care assistant in the Chat section of our website."
     },
     {
       question: "Do you offer delivery services?",
@@ -28,7 +28,7 @@ const FAQ = () => {
       answer: "We have a 7-day return policy for plants that arrive damaged or unhealthy. Please contact our customer service with photos of the plant within 48 hours of receiving your order. We offer replacements or store credit for eligible returns."
     },
     {
-      question: "How does the PlantHaven AI assistant work?",
+      question: "How does the PlantBay AI assistant work?",
       answer: "Our AI assistant is powered by advanced machine learning technology specifically trained on plant care and gardening knowledge. It can answer questions about plant identification, care instructions, troubleshooting plant issues, and provide gardening tips tailored to your specific needs and local climate conditions."
     },
     {
@@ -41,11 +41,11 @@ const FAQ = () => {
     },
     {
       question: "Do you offer workshops or gardening classes?",
-      answer: "Yes, PlantHaven regularly hosts workshops and classes on various gardening topics such as plant propagation, container gardening, and sustainable gardening practices. Check our website or subscribe to our newsletter for upcoming events."
+      answer: "Yes, PlantBay regularly hosts workshops and classes on various gardening topics such as plant propagation, container gardening, and sustainable gardening practices. Check our website or subscribe to our newsletter for upcoming events."
     },
     {
-      question: "How can I become a member of PlantHaven?",
-      answer: "You can register for a PlantHaven account by clicking on the 'Register' link in the navigation bar. Membership benefits include personalized recommendations, order history tracking, early access to new plant arrivals, and exclusive promotions."
+      question: "How can I become a member of PlantBay?",
+      answer: "You can register for a PlantBay account by clicking on the 'Register' link in the navigation bar. Membership benefits include personalized recommendations, order history tracking, early access to new plant arrivals, and exclusive promotions."
     },
     {
       question: "What measures do you take to ensure plant health during shipping?",
@@ -59,7 +59,7 @@ const FAQ = () => {
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold text-center mb-8">Frequently Asked Questions</h1>
           <p className="text-gray-600 text-center mb-10">
-            Find answers to common questions about PlantHaven and our AI plant care assistant.
+            Find answers to common questions about PlantBay and our AI plant care assistant.
           </p>
           
           <Accordion type="single" collapsible className="w-full">

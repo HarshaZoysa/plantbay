@@ -26,7 +26,7 @@ const featuredProducts = [
     price: 29.99,
     stock: 8,
     image: 'https://images.unsplash.com/photo-1620311497344-bce841c9c060',
-    slug: 'peace-lily',
+    slug: 'peace-lly',
   },
   {
     id: "3",
@@ -43,7 +43,7 @@ const featuredProducts = [
     category: 'Indoor Plants',
     price: 49.99,
     stock: 5,
-    image: 'https://images.unsplash.com/photo-1582562124811-c09040d0a901',
+    image: 'https://images.unsplash.com/photo-1747373014438-b1180c9cfd77',
     slug: 'fiddle-leaf-fig',
   },
 ];

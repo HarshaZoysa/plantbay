@@ -7,7 +7,7 @@ const About = () => {
     <Layout>
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-8 text-center">About PlantHaven</h1>
+          <h1 className="text-4xl font-bold mb-8 text-center">About PlantBay</h1>
           
           <div className="mb-12">
             <img 
@@ -20,14 +20,14 @@ const About = () => {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-2xl font-bold mb-4">Our Mission</h2>
             <p className="mb-6">
-              At PlantHaven, our mission is to bring the joy and benefits of plants into everyone's life. 
+              At PlantBay, our mission is to bring the joy and benefits of plants into everyone's life. 
               We believe that plants are not just decorative elements but living companions that improve our wellbeing, 
               purify our air, and create a sense of calm in our increasingly digital world.
             </p>
             
             <h2 className="text-2xl font-bold mb-4">Our Story</h2>
             <p className="mb-6">
-              Founded in 2023, PlantHaven began as a small boutique plant shop with a passion for quality plants and exceptional customer service. 
+              Founded in 2023, PlantBay began as a small boutique plant shop with a passion for quality plants and exceptional customer service. 
               What sets us apart is our dedication to not just selling plants, but ensuring they thrive in their new homes.
             </p>
             <p className="mb-6">
@@ -57,7 +57,7 @@ const About = () => {
             
             <h2 className="text-2xl font-bold mb-4">Our AI Technology</h2>
             <p className="mb-8">
-              What truly distinguishes PlantHaven is our integration of AI technology to assist in plant care. Our AI assistant can:
+              What truly distinguishes PlantBay is our integration of AI technology to assist in plant care. Our AI assistant can:
             </p>
             <ul className="list-disc pl-6 mb-8 space-y-2">
               <li>Answer specific plant care questions based on the latest horticultural knowledge</li>
