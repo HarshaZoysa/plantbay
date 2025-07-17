@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Upload, ImageIcon, SendIcon, InfoIcon } from "lucide-react";
+import { ArrowRight, Upload, ImageIcon, SendIcon, InfoIcon, Volume2, VolumeX } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { sendMessageToOpenAI, extractPlantInfo } from "@/utils/api";
@@ -43,6 +43,16 @@ const ChatPage = () => {
   const [plantContext, setPlantContext] = useState<PlantContext>({});
   const endOfMessagesRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [speechEnabled, setSpeechEnabled] = useState(false);
+  const lastSpokenMessageId = useRef<number | null>(null);
+
+  function speak(text: string) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel(); // Stop any current speech
+      const utterance = new window.SpeechSynthesisUtterance(text);
+      window.speechSynthesis.speak(utterance);
+    }
+  }
 
   useEffect(() => {
     // Redirect to login if not authenticated
@@ -60,6 +70,16 @@ const ChatPage = () => {
     // Scroll to bottom of messages
     endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    if (!speechEnabled) return;
+    // Find the last assistant message
+    const lastAssistantMsg = [...messages].reverse().find(m => m.role === 'assistant' && !m.isProcessing);
+    if (lastAssistantMsg && lastSpokenMessageId.current !== lastAssistantMsg.id) {
+      speak(lastAssistantMsg.content);
+      lastSpokenMessageId.current = lastAssistantMsg.id;
+    }
+  }, [messages, speechEnabled]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -199,6 +219,27 @@ const ChatPage = () => {
           <p className="text-sm text-muted-foreground text-center">
             This assistant is specialized in plant care and gardening topics only
           </p>
+        </div>
+        <div className="flex justify-end mb-2">
+          <Button
+            type="button"
+            variant={speechEnabled ? "default" : "outline"}
+            size="icon"
+            aria-label={speechEnabled ? "Disable speech" : "Enable speech"}
+            onClick={() => {
+              setSpeechEnabled((v) => {
+                if (v) {
+                  // If turning OFF, stop any ongoing speech
+                  if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                  }
+                }
+                return !v;
+              });
+            }}
+          >
+            {speechEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+          </Button>
         </div>
         
         <Card className="max-w-3xl mx-auto">
