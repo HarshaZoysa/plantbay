@@ -91,10 +91,16 @@ const ProductsPanel = () => {
         toast({ title: 'Product updated', description: 'The product has been successfully updated.' });
       } else {
         // Add new product (omit id)
-        const { id, ...productWithoutId } = product;
-        const { error, data } = await supabase.from('products').insert([productWithoutId]).select();
+        const { id, images, ...rest } = product;
+        const productToInsert = {
+          ...rest,
+          images: JSON.stringify(images)
+        };
+        console.log("Saving product to DB:", productToInsert);
+        const { error, data } = await supabase.from('products').insert([productToInsert]).select();
         if (error) {
-          toast({ title: 'Error', description: 'Failed to add product', variant: 'destructive' });
+          console.error('Supabase insert error:', error);
+          toast({ title: 'Error', description: `Failed to add product: ${error.message}`, variant: 'destructive' });
           return;
         }
         setProducts([data[0], ...products]);

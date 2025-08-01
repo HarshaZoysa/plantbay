@@ -32,7 +32,7 @@ const Shop = () => {
   } = useQuery({
     queryKey: ['products'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('products').select('*');
+      const { data, error } = await supabase.from('products').select('id, name, price, images, stock, category');
       if (error) throw new Error(error.message);
       // Parse the images field for each product
       return data?.map(product => ({
